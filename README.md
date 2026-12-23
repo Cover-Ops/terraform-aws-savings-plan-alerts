@@ -21,6 +21,7 @@ The budgets carry `Project`, `Environment`, `Owner`, `CostCentre`, `ManagedBy` a
 ## Before you apply
 - Apply in the **payer (management) account** to see the whole organisation's commitments, or in a member account for its own.
 - No Savings Plans yet? Coverage will be 0% and the coverage alert fires every period: wait until you buy one, or set `savings_plans = false`.
+- With `savings_plans = false` and an empty `ri_services` the kit creates nothing; the plan says so.
 - RI budgets need the service's Cost Explorer name exactly, e.g. `Amazon Relational Database Service`, `Amazon ElastiCache`, `Amazon OpenSearch Service`, `Amazon Elastic Compute Cloud - Compute`.
 
 ## Use
@@ -62,6 +63,7 @@ Destroy deletes the budgets and their alerts; your Savings Plans and RIs are unt
 
 ## Good to know
 - Budgets data updates up to three times a day, so an alert can come a day after the drop.
+- `terraform test` checks which budgets are created and their thresholds offline, with a mocked provider and no AWS account.
 - Utilization below 100% usually means the workload shrank or moved region or family (EC2 Instance Savings Plans are tied to both). Coverage below the threshold is the signal to consider a further plan; check Cost Explorer's recommendations first.
 
 ## Support

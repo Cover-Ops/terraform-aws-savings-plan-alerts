@@ -25,6 +25,14 @@ locals {
   )
 }
 
+# savings_plans = false with an empty ri_services creates nothing at all, which is easy not to notice.
+check "something_is_watched" {
+  assert {
+    condition     = length(local.budgets) > 0
+    error_message = "No budgets: savings_plans is false and ri_services is empty, so this kit watches nothing."
+  }
+}
+
 resource "aws_budgets_budget" "this" {
   for_each     = local.budgets
   name         = substr("${local.name}-${each.key}", 0, 100)

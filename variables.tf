@@ -34,6 +34,10 @@ variable "alert_emails" {
     condition     = length(var.alert_emails) >= 1 && length(var.alert_emails) <= 10
     error_message = "Give 1 to 10 email addresses."
   }
+  validation {
+    condition     = alltrue([for e in var.alert_emails : can(regex("^[^@[:space:],]+@[^@[:space:],]+\\.[^@[:space:],]+$", e))])
+    error_message = "Each entry must be one email address. AWS accepts a malformed address and then nobody is told when utilization drops."
+  }
 }
 
 variable "savings_plans" {
